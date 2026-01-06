@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR QR Code Product Viewer</title>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        #qr-reader { width: 100%; max-width: 500px; margin: 20px auto; border: 1px solid #ddd; border-radius: 8px; }
+        #product-details { margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; }
+        #product-details h2 { color: #333; }
+        #product-details img { max-width: 100%; height: auto; border-radius: 4px; margin-top: 10px; }
+        #ar-button { display: none; margin-top: 20px; padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        #ar-button:hover { background-color: #0056b3; }
+        #ar-scene-container {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999; /* Ensure it's on top */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AR QR Code Product Info Viewer</h1>
+
+        <div id="qr-reader"></div>
+        <div id="qr-reader-results"></div>
+
+        <div id="product-details">
+            <h2>Product Information</h2>
+            <p>Scan a QR code to see product details.</p>
+            <h3 id="product-name"></h3>
+            <p id="product-description"></p>
+            <p id="product-price"></p>
+            <img id="product-image" src="" alt="Product Image" style="display:none;">
+            <button id="ar-button">Show in Augmented Reality</button>
+        </div>
+    </div>
+
+    <div id="ar-scene-container">
+        <a-scene embedded arjs='sourceType: webcam; detectionMode: mono; maxDetectionRate: 60;'>
+            <a-entity id="ar-product-model" scale="0.1 0.1 0.1" rotation="-90 0 0" position="0 0 0"></a-entity>
+            <a-camera-static preset="hiro"></a-camera-static>
+        </a-scene>
+    </div>
+
+    <script src="scanner.js"></script>
+</body>
+</html>

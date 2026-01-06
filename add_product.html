@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Product</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+</head>
+<body>
+<h2>Add Product</h2>
+
+<form action="upload.php" method="POST" enctype="multipart/form-data">
+<input name="name" placeholder="Name"><br>
+<textarea name="description" placeholder="Description"></textarea><br>
+<input name="price" placeholder="Price"><br>
+
+Upload Image: <input type="file" name="image"><br>
+Upload 3D Model (.glb): <input type="file" name="model"><br>
+
+<button>Add Product</button>
+</form>
+</body>
+</html>
